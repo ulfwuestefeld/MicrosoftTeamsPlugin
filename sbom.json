@@ -1,0 +1,420 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:8c9acd48-ae09-4814-8f3e-18f13daa5743",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-10-05T11:34:29Z",
+    "tools": [
+      {
+        "vendor": "CycloneDX",
+        "name": "CycloneDX module for .NET",
+        "version": "6.0.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "MSTeams@1.0.0",
+      "name": "MSTeams",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a5adf2d4d1c0228e2e1cad1dddfbd1799e353484d8d9355078d3230de6631ea"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "urn:sha256:3e5160e652db43340a4c9d00726e9be891e07f18c3c3acf786385a191216ebbf",
+      "name": "PluginApi",
+      "version": "6.4.2.3414",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e5160e652db43340a4c9d00726e9be891e07f18c3c3acf786385a191216ebbf"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/skiasharp@2.88.8",
+      "name": "SkiaSharp",
+      "version": "2.88.8",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd58d57ff4ae221b385449b90bd582b9ce47e56727cf024bcee53660c5bfbe6e"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/skiasharp@2.88.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/mono/SkiaSharp",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/svg.skia@2.0.0",
+      "name": "Svg.Skia",
+      "version": "2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53d6a6f7a25b2d56f238481cbf66cc3a70947388cd75996586e2fe1b669807e1"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/svg.skia@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/wieslawsoltes/Svg.Skia",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "urn:sha256:5c937f015d44c7eb17abee0b3f941a7a0f205c5af63da72fbf8e1c0da2bb8095",
+      "name": "websocket-sharp",
+      "version": "6.4.2.3414",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5c937f015d44c7eb17abee0b3f941a7a0f205c5af63da72fbf8e1c0da2bb8095"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/newtonsoft.json@13.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "13.0.3",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/newtonsoft.json@13.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/JamesNK/Newtonsoft.Json",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/yamldotnet@16.3.0",
+      "name": "YamlDotNet",
+      "version": "16.3.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0acd888413b054db35dd39bfd7a28c181dcbe6e01989e66083e2d9bfe95181c"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/yamldotnet@16.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/aaubry/YamlDotNet",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "urn:sha256:34a66cd3793cf56c49b3a82b42a0ce77dd8eb8ab51c1eb3798afae4e2c0f8082",
+      "name": "LogiEventTracing",
+      "version": "6.4.2.3414",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34a66cd3793cf56c49b3a82b42a0ce77dd8eb8ab51c1eb3798afae4e2c0f8082"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/svg.model@2.0.0",
+      "name": "Svg.Model",
+      "version": "2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a1f4749f5ccf1e57a7cca8fb52095081f4acd59630800a3545b1a05fe9aff8b"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/svg.model@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/wieslawsoltes/Svg.Skia",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/shimskiasharp@2.0.0",
+      "name": "ShimSkiaSharp",
+      "version": "2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b6672411ddd7b577512fd21898017b189ed4ac07ced2ea35ea8024c28d08ce7"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/shimskiasharp@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/wieslawsoltes/Svg.Skia",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/svg.custom@2.0.0",
+      "name": "Svg.Custom",
+      "version": "2.0.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3af8ff9e944d0f68f4d9bbdb0ed85cf2d0fea87c7044a059e767ddbf57761a35"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/svg.custom@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MS-PL"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/wieslawsoltes/Svg.Skia",
+          "type": "website"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/excss@4.2.3",
+      "name": "ExCSS",
+      "version": "4.2.3",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79bf8f2e73a5d269006c2c2cfde554c16ef758a3b7f8b919ac6833eb9ec02d43"
+        }
+      ],
+      "properties": [
+        {
+          "value": "Copy-local assembly from Logi Plugin Service build reference",
+          "name": "source"
+        }
+      ],
+      "purl": "pkg:nuget/excss@4.2.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "url": "https://github.com/TylerBrinks/ExCSS",
+          "type": "website"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "MSTeams@1.0.0",
+      "dependsOn": [
+        "pkg:nuget/excss@4.2.3",
+        "pkg:nuget/newtonsoft.json@13.0.3",
+        "pkg:nuget/shimskiasharp@2.0.0",
+        "pkg:nuget/skiasharp@2.88.8",
+        "pkg:nuget/svg.custom@2.0.0",
+        "pkg:nuget/svg.model@2.0.0",
+        "pkg:nuget/svg.skia@2.0.0",
+        "pkg:nuget/yamldotnet@16.3.0",
+        "urn:sha256:34a66cd3793cf56c49b3a82b42a0ce77dd8eb8ab51c1eb3798afae4e2c0f8082",
+        "urn:sha256:3e5160e652db43340a4c9d00726e9be891e07f18c3c3acf786385a191216ebbf",
+        "urn:sha256:5c937f015d44c7eb17abee0b3f941a7a0f205c5af63da72fbf8e1c0da2bb8095"
+      ]
+    },
+    {
+      "ref": "urn:sha256:3e5160e652db43340a4c9d00726e9be891e07f18c3c3acf786385a191216ebbf",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/skiasharp@2.88.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/svg.skia@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "urn:sha256:5c937f015d44c7eb17abee0b3f941a7a0f205c5af63da72fbf8e1c0da2bb8095",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/newtonsoft.json@13.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/yamldotnet@16.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "urn:sha256:34a66cd3793cf56c49b3a82b42a0ce77dd8eb8ab51c1eb3798afae4e2c0f8082",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/svg.model@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/shimskiasharp@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/svg.custom@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/excss@4.2.3",
+      "dependsOn": []
+    }
+  ]
+}

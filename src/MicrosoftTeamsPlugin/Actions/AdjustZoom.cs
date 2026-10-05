@@ -1,58 +1,51 @@
 namespace Loupedeck.MicrosoftTeamsPlugin.Actions
 {
     using System;
+    using Loupedeck.MicrosoftTeamsPlugin;
 
     public class AdjustZoom : PluginDynamicAdjustment
     {
-        private Int32 _counter = 0;
+        private Int64 _counter;
+        private readonly String _imageResource;
 
-        private Boolean _toggleState = false;
-
-        private readonly String _image0ResourcePath;
-        private readonly String _image1ResourcePath;
-
-        public AdjustZoom() : base(displayName: "Zoom", description: "Dial Zooms in or out, click resets zoom to fit.", groupName: "General", hasReset: true)
+        public AdjustZoom()
+            : base(displayName: "Shared content zoom", description: "Zoom shared content in or out; press to reset",
+                groupName: "Microsoft Teams", hasReset: true)
         {
-            this._image0ResourcePath = EmbeddedResources.FindFile("AdjustZoom0.png");
-            this._image1ResourcePath = EmbeddedResources.FindFile("AdjustZoom1.png");
+            this._imageResource = "AdjustZoom0.png";
         }
 
         protected override void ApplyAdjustment(String actionParameter, Int32 diff)
         {
-            this._counter += diff;
-            if (diff < 0)
+            var steps = Math.Abs((Int64)diff);
+            var direction = diff < 0 ? -1L : 1L;
+            try
             {
-                for (var i = 0; i > diff; i--)
+                for (var i = 0L; i < steps; i++)
                 {
-                    //this.Plugin.ClientApplication.
-                    this.Plugin.ClientApplication.SendKeyboardShortcut(VirtualKeyCode.Minus, ModifierKey.Control);
+                    var key = diff < 0 ? VirtualKeyCode.Minus : VirtualKeyCode.Add;
+                    this.Plugin.ClientApplication.SendKeyboardShortcut(
+                        key, ModifierKey.Alt | ModifierKey.Shift);
+                    this._counter += direction;
                 }
             }
-            if (diff > 0)
+            finally
             {
-                for (var i = 0; i < diff; i++)
-                {
-                    this.Plugin.ClientApplication.SendKeyboardShortcut(VirtualKeyCode.Equals, ModifierKey.Control);
-                }
+                this.AdjustmentValueChanged();
             }
-            this.AdjustmentValueChanged();
         }
-        protected override BitmapImage GetCommandImage(String actionParameter, PluginImageSize imageSize)
-        {
-            return !this._toggleState
-                ? EmbeddedResources.ReadImage(this._image0ResourcePath)
-                : EmbeddedResources.ReadImage(this._image1ResourcePath);
-        }
+
+        protected override BitmapImage GetCommandImage(String actionParameter, PluginImageSize imageSize) =>
+            PluginResources.ReadImage(this._imageResource);
 
         protected override void RunCommand(String actionParameter)
         {
             this._counter = 0;
-            this.Plugin.ClientApplication.SendKeyboardShortcut(VirtualKeyCode.Key0,ModifierKey.Control);
-            this._toggleState = !this._toggleState;
-            this.ActionImageChanged();
+            this.Plugin.ClientApplication.SendKeyboardShortcut(
+                VirtualKeyCode.Key0, ModifierKey.Alt | ModifierKey.Shift);
+            this.AdjustmentValueChanged();
         }
 
-        // Returns the adjustment value that is shown next to the dial.
         protected override String GetAdjustmentValue(String actionParameter) => this._counter.ToString();
     }
 }
