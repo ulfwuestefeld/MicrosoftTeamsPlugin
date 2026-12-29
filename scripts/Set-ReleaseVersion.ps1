@@ -16,16 +16,17 @@ if (-not [version]::TryParse($version, [ref]$parsedVersion)) {
     throw "Release tag '$Tag' contains a version component that is too large."
 }
 
-$headCommit = git rev-parse --verify HEAD
-if ($LASTEXITCODE -ne 0) { throw 'Cannot determine the selected commit.' }
 git show-ref --verify --quiet "refs/tags/$Tag"
 $tagStatus = $LASTEXITCODE
 if ($tagStatus -gt 1) { throw "Cannot check release tag '$Tag'." }
 if ($tagStatus -eq 0) {
     $tagCommit = git rev-parse --verify --quiet "refs/tags/${Tag}^{commit}"
-    if ($LASTEXITCODE -ne 0 -or $tagCommit -cne $headCommit) {
-        throw "Release tag '$Tag' must point to the selected commit."
-    }
+    if ($LASTEXITCODE -ne 0) { throw "Release tag '$Tag' does not point to a commit." }
+}
+$headCommit = git rev-parse --verify HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Cannot determine the selected commit.' }
+if ($tagStatus -eq 0 -and $tagCommit -cne $headCommit) {
+    throw "Release tag '$Tag' must point to the selected commit."
 }
 
 if ($PackageDirectory) {

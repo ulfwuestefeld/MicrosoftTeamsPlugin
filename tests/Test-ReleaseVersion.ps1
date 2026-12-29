@@ -29,6 +29,7 @@ try {
     Expect-Failure "0.2`n" 'Invalid release tag'
     Expect-Failure '2147483648.2' 'too large'
     if ((& $script -Tag '0.3') -cne '0.3.0') { throw 'A new release tag should be accepted.' }
+    if ($LASTEXITCODE -ne 0) { throw 'A new release tag left a failing native exit status.' }
 
     $package = Join-Path $root 'package'
     New-Item -ItemType Directory -Path (Join-Path $package 'metadata') | Out-Null
