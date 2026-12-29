@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
       tag:
-        description: Existing tag to release (for example v1.0.0); required only for publishing
+        description: Existing tag to release (for example 0.2 or v1.0.0); required only for publishing
         type: string
         required: false
 
@@ -35,16 +35,12 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $metadata = Get-Content src/MicrosoftTeamsPlugin/metadata/LoupedeckPackage.yaml -Raw
-          if ($metadata -notmatch '(?m)^version:[ \t]*(\d+\.\d+\.\d+)[ \t]*\r?$') { throw 'Invalid package version.' }
-          if ($env:RELEASE_TAG -cne "v$($Matches[1])") { throw 'Tag must match the package version, e.g. v1.0.0.' }
-          $tagCommit = git rev-parse --verify "refs/tags/$env:RELEASE_TAG^{commit}"
-          if ($LASTEXITCODE -ne 0 -or $tagCommit -cne (git rev-parse HEAD)) {
-            throw 'The existing release tag must point to the selected commit.'
-          }
+          ./scripts/Set-ReleaseVersion.ps1 -Tag $env:RELEASE_TAG
       - name: Run shortcut tests
         run: dotnet run --project tests/ShortcutTests/ShortcutTests.csproj --configuration Release
+      - name: Test release version handling
+        shell: pwsh
+        run: ./tests/Test-ReleaseVersion.ps1
       - name: Test SDK dependency safety check
         shell: pwsh
         run: ./tests/Test-PluginDependencySafety.ps1
@@ -105,6 +101,12 @@ jobs:
             $content = $content -replace '(?m)^minimumLoupedeckVersion:[ \t]*\S+[ \t]*\r?$', "minimumLoupedeckVersion: $env:PLUGIN_API_VERSION"
             Set-Content $file $content -NoNewline -Encoding utf8
           }
+      - name: Set package version from release tag
+        if: inputs.publish
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: ./scripts/Set-ReleaseVersion.ps1 -Tag $env:RELEASE_TAG -PackageDirectory 'bin/Release'
       - name: Package and verify
         shell: pwsh
         run: |
@@ -138,14 +140,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $metadata = Get-Content src/MicrosoftTeamsPlugin/metadata/LoupedeckPackage.yaml -Raw
-          if ($metadata -notmatch '(?m)^version:[ \t]*(\d+\.\d+\.\d+)[ \t]*\r?$') { throw 'Invalid package version.' }
-          if ($env:RELEASE_TAG -cne "v$($Matches[1])") { throw 'Tag must match the package version.' }
-          $tagCommit = git rev-parse --verify "refs/tags/$env:RELEASE_TAG^{commit}"
-          if ($LASTEXITCODE -ne 0 -or $tagCommit -cne (git rev-parse HEAD)) {
-            throw 'The existing release tag must point to the selected commit.'
-          }
+          ./scripts/Set-ReleaseVersion.ps1 -Tag $env:RELEASE_TAG
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
