@@ -67,8 +67,8 @@ jobs:
           # A full installation fails with 1603 on hosted runners, so only extract the files.
           $bundle = Join-Path $env:RUNNER_TEMP 'bundle'
           $files = Join-Path $env:RUNNER_TEMP 'files'
-          & (Join-Path $env:WIX 'bin\dark.exe') -nologo -x $bundle $installer
-          if ($LASTEXITCODE -ne 0) { throw "Could not extract the Loupedeck installer: $LASTEXITCODE" }
+          7z x $installer "-o$bundle" -y
+          Get-ChildItem $bundle -Recurse -File | ForEach-Object { Write-Host "FILE $($_.FullName) $($_.Length)" }
           foreach ($msi in Get-ChildItem $bundle -Filter *.msi -Recurse) {
             Write-Host "Extracting $($msi.Name)"
             $target = Join-Path $files $msi.BaseName
