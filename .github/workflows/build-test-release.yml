@@ -48,25 +48,30 @@ jobs:
       - name: Test SDK dependency safety check
         shell: pwsh
         run: ./tests/Test-PluginDependencySafety.ps1
-      - name: Install Logi Options+
+      # The Options+ online bootstrapper does not install the Plugin Service on hosted runners.
+      - name: Install Loupedeck software
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $installer = Join-Path $env:RUNNER_TEMP 'logioptionsplus_installer.exe'
-          Invoke-WebRequest 'https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.exe' -OutFile $installer
-          # Logitech.OptionsPlus 3.10.1050079, pinned from the Windows Package Manager manifest.
-          $expectedHash = '79BA1711683864AB3C91F0DB51E574F78E9186B528E26EF3374FEAB21E9CD236'
+          $installer = Join-Path $env:RUNNER_TEMP 'LoupedeckInstaller.exe'
+          Invoke-WebRequest 'https://support.loupedeck.com/hubfs/Knowledge%20Base/LD%20Software%20Downloads/6.5/LoupedeckInstaller_6.5.0.429.exe' -OutFile $installer
+          # Loupedeck.Loupedeck 6.5.0.429, pinned from the Windows Package Manager manifest.
+          $expectedHash = 'FEF06494E8904D4F8681913F22C3821769214978602D67CF5C43C274A4B9B7F0'
           if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -cne $expectedHash) {
-            throw 'Options+ installer hash mismatch. Review the new installer before updating the pinned hash.'
+            throw 'Loupedeck installer hash mismatch. Review the new installer before updating the pinned hash.'
           }
           $signature = Get-AuthenticodeSignature $installer
           if ($signature.Status -ne 'Valid') {
-            throw 'The pinned Options+ installer does not have a valid Authenticode signature.'
+            throw 'The pinned Loupedeck installer does not have a valid Authenticode signature.'
           }
-          $process = Start-Process $installer -ArgumentList '/quiet', '/analytics', 'No', '/update', 'No' -Wait -PassThru
-          if ($process.ExitCode -ne 0) { throw "Options+ installation failed: $($process.ExitCode)" }
-          $api = Join-Path $env:ProgramFiles 'Logi\LogiPluginService\PluginApi.dll'
-          if (-not (Test-Path $api)) { throw "Plugin API not found: $api" }
+          $process = Start-Process $installer -ArgumentList '/quiet' -Wait -PassThru
+          if ($process.ExitCode -notin 0, 3010) { throw "Loupedeck installation failed: $($process.ExitCode)" }
+          $api = Get-ChildItem $env:ProgramFiles, ${env:ProgramFiles(x86)} -Filter PluginApi.dll -Recurse -ErrorAction SilentlyContinue |
+            Sort-Object { $_.FullName -notlike '*LogiPluginService*' } |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $api) { throw 'PluginApi.dll was not installed.' }
+          Write-Host "Found $api"
+          "PluginApiDir=$(Split-Path $api)\" >> $env:GITHUB_ENV
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($api)
           $apiVersion = [version]::new($version.FileMajorPart, $version.FileMinorPart, $version.FileBuildPart)
           if ($apiVersion -lt [version]'6.4.2') { throw "Unsupported Plugin API version: $apiVersion" }
@@ -76,7 +81,7 @@ jobs:
         run: dotnet build src/MicrosoftTeamsPlugin.sln --configuration Release -p:DisablePluginDeployment=true
       - name: Check packaged YamlDotNet
         shell: pwsh
-        run: ./scripts/Assert-PluginDependencySafety.ps1 -OutputDirectory 'bin/Release/bin' -HostDirectory "$env:ProgramFiles/Logi/LogiPluginService"
+        run: ./scripts/Assert-PluginDependencySafety.ps1 -OutputDirectory 'bin/Release/bin' -HostDirectory $env:PluginApiDir
       - name: Set package minimum to installed API version
         shell: pwsh
         run: |
