@@ -65,23 +65,24 @@ jobs:
             throw 'The pinned Loupedeck installer does not have a valid Authenticode signature.'
           }
           # A full installation fails with 1603 on hosted runners, so only extract the files.
+          # The installer stores them under internal cabinet keys; restore the DLL names from the version info.
           $bundle = Join-Path $env:RUNNER_TEMP 'bundle'
-          $files = Join-Path $env:RUNNER_TEMP 'files'
-          7z x $installer "-o$bundle" -y
-          Get-ChildItem $bundle -Recurse -File | ForEach-Object { Write-Host "FILE $($_.FullName) $($_.Length)" }
-          foreach ($msi in Get-ChildItem $bundle -Filter *.msi -Recurse) {
-            Write-Host "Extracting $($msi.Name)"
-            $target = Join-Path $files $msi.BaseName
-            $process = Start-Process msiexec -ArgumentList '/a', "`"$($msi.FullName)`"", '/qn', "TARGETDIR=`"$target`"" -Wait -PassThru
-            if ($process.ExitCode -ne 0) { Write-Warning "msiexec /a failed for $($msi.Name): $($process.ExitCode)" }
+          $sdk = Join-Path $env:RUNNER_TEMP 'sdk'
+          7z x $installer "-o$bundle" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Could not extract the Loupedeck installer: $LASTEXITCODE" }
+          New-Item -ItemType Directory $sdk | Out-Null
+          foreach ($file in Get-ChildItem $bundle -Recurse -File) {
+            $name = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($file.FullName).OriginalFilename
+            if ($name -like '*.dll') {
+              Write-Host "$($file.Name) -> $name $($file.VersionInfo.FileVersion)"
+              Copy-Item $file.FullName (Join-Path $sdk $name) -Force
+            } elseif ($file.Length -lt 1MB -and (Select-String -LiteralPath $file.FullName -Pattern '"PluginApi/' -Quiet)) {
+              Write-Host "$($file.Name) -> LogiPluginService.deps.json"
+              Copy-Item $file.FullName (Join-Path $sdk 'LogiPluginService.deps.json') -Force
+            }
           }
-          $api = Get-ChildItem $bundle, $files -Filter PluginApi.dll -Recurse -ErrorAction SilentlyContinue |
-            Sort-Object { $_.FullName -notlike '*LogiPluginService*' } |
-            Select-Object -First 1 -ExpandProperty FullName
-          if (-not $api) {
-            Get-ChildItem $bundle -Recurse -File | ForEach-Object { Write-Host "$($_.FullName) $($_.Length)" }
-            throw 'PluginApi.dll was not found in the installer.'
-          }
+          $api = Join-Path $sdk 'PluginApi.dll'
+          if (-not (Test-Path $api)) { throw 'PluginApi.dll was not found in the installer.' }
           Write-Host "Found $api"
           "PluginApiDir=$(Split-Path $api)\" >> $env:GITHUB_ENV
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($api)
