@@ -28,6 +28,8 @@
   <ItemGroup>
     <Reference Include="PluginApi">
       <HintPath>$(PluginApiDir)PluginApi.dll</HintPath>
+      <!-- Provided by the Logi host at runtime; do not package it or its dependencies. -->
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
 
