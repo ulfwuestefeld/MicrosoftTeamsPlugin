@@ -49,7 +49,7 @@ jobs:
         shell: pwsh
         run: ./tests/Test-PluginDependencySafety.ps1
       # The Options+ online bootstrapper does not install the Plugin Service on hosted runners.
-      - name: Install Loupedeck software
+      - name: Extract Loupedeck Plugin API
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -64,12 +64,24 @@ jobs:
           if ($signature.Status -ne 'Valid') {
             throw 'The pinned Loupedeck installer does not have a valid Authenticode signature.'
           }
-          $process = Start-Process $installer -ArgumentList '/quiet' -Wait -PassThru
-          if ($process.ExitCode -notin 0, 3010) { throw "Loupedeck installation failed: $($process.ExitCode)" }
-          $api = Get-ChildItem $env:ProgramFiles, ${env:ProgramFiles(x86)} -Filter PluginApi.dll -Recurse -ErrorAction SilentlyContinue |
+          # A full installation fails with 1603 on hosted runners, so only extract the files.
+          $bundle = Join-Path $env:RUNNER_TEMP 'bundle'
+          $files = Join-Path $env:RUNNER_TEMP 'files'
+          & (Join-Path $env:WIX 'bin\dark.exe') -nologo -x $bundle $installer
+          if ($LASTEXITCODE -ne 0) { throw "Could not extract the Loupedeck installer: $LASTEXITCODE" }
+          foreach ($msi in Get-ChildItem $bundle -Filter *.msi -Recurse) {
+            Write-Host "Extracting $($msi.Name)"
+            $target = Join-Path $files $msi.BaseName
+            $process = Start-Process msiexec -ArgumentList '/a', "`"$($msi.FullName)`"", '/qn', "TARGETDIR=`"$target`"" -Wait -PassThru
+            if ($process.ExitCode -ne 0) { Write-Warning "msiexec /a failed for $($msi.Name): $($process.ExitCode)" }
+          }
+          $api = Get-ChildItem $bundle, $files -Filter PluginApi.dll -Recurse -ErrorAction SilentlyContinue |
             Sort-Object { $_.FullName -notlike '*LogiPluginService*' } |
             Select-Object -First 1 -ExpandProperty FullName
-          if (-not $api) { throw 'PluginApi.dll was not installed.' }
+          if (-not $api) {
+            Get-ChildItem $bundle -Recurse -File | ForEach-Object { Write-Host "$($_.FullName) $($_.Length)" }
+            throw 'PluginApi.dll was not found in the installer.'
+          }
           Write-Host "Found $api"
           "PluginApiDir=$(Split-Path $api)\" >> $env:GITHUB_ENV
           $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($api)
