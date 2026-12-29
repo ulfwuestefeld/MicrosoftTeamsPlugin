@@ -1,0 +1,136 @@
+name: Build, test and release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a GitHub release for the selected, existing version tag
+        type: boolean
+        default: false
+      tag:
+        description: Existing tag to release (for example v1.0.0); required only for publishing
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate release tag
+        if: inputs.publish
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $metadata = Get-Content src/MicrosoftTeamsPlugin/metadata/LoupedeckPackage.yaml -Raw
+          if ($metadata -notmatch '(?m)^version:[ \t]*(\d+\.\d+\.\d+)[ \t]*\r?$') { throw 'Invalid package version.' }
+          if ($env:RELEASE_TAG -cne "v$($Matches[1])") { throw 'Tag must match the package version, e.g. v1.0.0.' }
+          $tagCommit = git rev-parse --verify "refs/tags/$env:RELEASE_TAG^{commit}"
+          if ($LASTEXITCODE -ne 0 -or $tagCommit -cne (git rev-parse HEAD)) {
+            throw 'The existing release tag must point to the selected commit.'
+          }
+      - name: Run shortcut tests
+        run: dotnet run --project tests/ShortcutTests/ShortcutTests.csproj --configuration Release
+      - name: Test SDK dependency safety check
+        shell: pwsh
+        run: ./tests/Test-PluginDependencySafety.ps1
+      - name: Install Logi Options+
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'logioptionsplus_installer.exe'
+          Invoke-WebRequest 'https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.exe' -OutFile $installer
+          # Logitech.OptionsPlus 3.10.1050079, pinned from the Windows Package Manager manifest.
+          $expectedHash = '79BA1711683864AB3C91F0DB51E574F78E9186B528E26EF3374FEAB21E9CD236'
+          if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -cne $expectedHash) {
+            throw 'Options+ installer hash mismatch. Review the new installer before updating the pinned hash.'
+          }
+          $signature = Get-AuthenticodeSignature $installer
+          if ($signature.Status -ne 'Valid') {
+            throw 'The pinned Options+ installer does not have a valid Authenticode signature.'
+          }
+          $process = Start-Process $installer -ArgumentList '/quiet', '/analytics', 'No', '/update', 'No' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Options+ installation failed: $($process.ExitCode)" }
+          $api = Join-Path $env:ProgramFiles 'Logi\LogiPluginService\PluginApi.dll'
+          if (-not (Test-Path $api)) { throw "Plugin API not found: $api" }
+          $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($api)
+          $apiVersion = [version]::new($version.FileMajorPart, $version.FileMinorPart, $version.FileBuildPart)
+          if ($apiVersion -lt [version]'6.4.2') { throw "Unsupported Plugin API version: $apiVersion" }
+          "PLUGIN_API_VERSION=$apiVersion" >> $env:GITHUB_ENV
+          Write-Host "Building with PluginApi $apiVersion ($($version.FileVersion))"
+      - name: Build
+        run: dotnet build src/MicrosoftTeamsPlugin.sln --configuration Release -p:DisablePluginDeployment=true
+      - name: Check packaged YamlDotNet
+        shell: pwsh
+        run: ./scripts/Assert-PluginDependencySafety.ps1 -OutputDirectory 'bin/Release/bin' -HostDirectory "$env:ProgramFiles/Logi/LogiPluginService"
+      - name: Set package minimum to installed API version
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in @('bin/Release/LoupedeckPackage.yaml', 'bin/Release/metadata/LoupedeckPackage.yaml')) {
+            $content = Get-Content $file -Raw
+            if ($content -notmatch '(?m)^minimumLoupedeckVersion:[ \t]*\S+[ \t]*\r?$') { throw "Missing minimum version in $file" }
+            $content = $content -replace '(?m)^minimumLoupedeckVersion:[ \t]*\S+[ \t]*\r?$', "minimumLoupedeckVersion: $env:PLUGIN_API_VERSION"
+            Set-Content $file $content -NoNewline -Encoding utf8
+          }
+      - name: Package and verify
+        shell: pwsh
+        run: |
+          dotnet tool install --global LogiPluginTool --version 6.5.0.3944
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          logiplugintool pack ./bin/Release ./UlfwuestefeldTeams.lplug4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          logiplugintool verify ./UlfwuestefeldTeams.lplug4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UlfwuestefeldTeams
+          path: UlfwuestefeldTeams.lplug4
+          if-no-files-found: error
+  release:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: UlfwuestefeldTeams
+      - name: Revalidate release tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $metadata = Get-Content src/MicrosoftTeamsPlugin/metadata/LoupedeckPackage.yaml -Raw
+          if ($metadata -notmatch '(?m)^version:[ \t]*(\d+\.\d+\.\d+)[ \t]*\r?$') { throw 'Invalid package version.' }
+          if ($env:RELEASE_TAG -cne "v$($Matches[1])") { throw 'Tag must match the package version.' }
+          $tagCommit = git rev-parse --verify "refs/tags/$env:RELEASE_TAG^{commit}"
+          if ($LASTEXITCODE -ne 0 -or $tagCommit -cne (git rev-parse HEAD)) {
+            throw 'The existing release tag must point to the selected commit.'
+          }
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: gh release create "$env:RELEASE_TAG" UlfwuestefeldTeams.lplug4 --verify-tag --title "$env:RELEASE_TAG" --generate-notes

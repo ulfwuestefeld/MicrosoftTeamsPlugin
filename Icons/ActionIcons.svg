@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 384 384" width="384" height="384">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#202b46"/>
+      <stop offset="1" stop-color="#17152d"/>
+    </linearGradient>
+    <symbol id="base" viewBox="0 0 96 96">
+      <rect x="3" y="3" width="90" height="90" rx="23" fill="url(#background)" stroke="#4b527a" stroke-width="1.5"/>
+      <circle cx="48" cy="47" r="31" fill="#ffffff" opacity=".035"/>
+      <path d="M37 78h22" stroke="#9589f9" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mic" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <g fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="40" y="23" width="16" height="29" rx="8"/>
+        <path d="M32 43v3a16 16 0 0 0 32 0v-3M48 62v9m-9 0h18"/>
+      </g>
+      <path d="M65 32c3 3 3 7 0 10" fill="none" stroke="#8fdde1" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <g fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linejoin="round">
+        <rect x="23" y="31" width="35" height="26" rx="6"/>
+        <path d="m58 39 15-8v26l-15-8z"/>
+      </g>
+      <circle cx="40.5" cy="44" r="5" fill="#a69aff"/>
+    </symbol>
+    <symbol id="hand" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M36 47V31a4 4 0 0 1 8 0v11-17a4 4 0 0 1 8 0v17-14a4 4 0 0 1 8 0v16-10a4 4 0 0 1 8 0v18c0 11-7 18-18 18H46c-6 0-10-3-13-8l-7-12a4 4 0 0 1 7-4l5 7" fill="none" stroke="#f6f7ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 27l-4-4m-1 13h-6" fill="none" stroke="#8fdde1" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="share" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <rect x="22" y="26" width="52" height="36" rx="5" fill="none" stroke="#f6f7ff" stroke-width="4"/>
+      <path d="M36 70h24M48 62v8" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M48 53V34m-8 8 8-8 8 8" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="speaker" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M23 39h10l15-12v34L33 49H23z" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M56 37a12 12 0 0 1 0 14m6-20a21 21 0 0 1 0 26" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="accept" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M30 26c-4 0-7 4-6 8 3 16 16 29 32 33 4 1 8-2 8-6v-5l-11-4-5 5c-6-3-11-8-14-14l5-5-4-12z" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m54 31 5 5 11-12" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="accept-video" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <rect x="22" y="30" width="32" height="25" rx="5" fill="none" stroke="#f6f7ff" stroke-width="4"/>
+      <path d="m54 37 15-7v25l-15-7z" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="m38 66 5 5 11-12" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="decline" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M24 50c14-12 34-12 48 0l-5 9-11-3v-6a32 32 0 0 0-16 0v6l-11 3z" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="m40 26 16 12m0-12L40 38" fill="none" stroke="#f4a8ba" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="hangup" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M24 50c14-12 34-12 48 0l-5 9-11-3v-6a32 32 0 0 0-16 0v6l-11 3z" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M48 24v13m-6-6 6 6 6-6" fill="none" stroke="#f4a8ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="zoom" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <circle cx="42" cy="40" r="16" fill="none" stroke="#f6f7ff" stroke-width="4"/>
+      <path d="m54 52 15 15" fill="none" stroke="#f6f7ff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M34 40h16m-8-8v16" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="admit" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M29 70V27a4 4 0 0 1 4-4h23a4 4 0 0 1 4 4v43M23 70h46" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="51" cy="47" r="2" fill="#f6f7ff"/>
+      <path d="M43 40h28m-7-7 7 7-7 7" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="chat" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <path d="M26 26h44a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H49L36 70V59H26a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4z" fill="none" stroke="#f6f7ff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M33 42h30m-7-7 7 7-7 7" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <circle cx="42" cy="40" r="16" fill="none" stroke="#f6f7ff" stroke-width="4"/>
+      <path d="m54 52 15 15" fill="none" stroke="#8fdde1" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="reaction" viewBox="0 0 96 96">
+      <use xlink:href="#base"/>
+      <circle cx="48" cy="45" r="23" fill="none" stroke="#f6f7ff" stroke-width="4"/>
+      <circle cx="40" cy="39" r="2.5" fill="#f6f7ff"/>
+      <circle cx="56" cy="39" r="2.5" fill="#f6f7ff"/>
+      <path d="M38 52c3 7 17 7 20 0" fill="none" stroke="#8fdde1" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+  <use xlink:href="#mic" x="0" y="0" width="96" height="96"/>
+  <use xlink:href="#camera" x="96" y="0" width="96" height="96"/>
+  <use xlink:href="#hand" x="192" y="0" width="96" height="96"/>
+  <use xlink:href="#share" x="288" y="0" width="96" height="96"/>
+  <use xlink:href="#speaker" x="0" y="96" width="96" height="96"/>
+  <use xlink:href="#accept" x="96" y="96" width="96" height="96"/>
+  <use xlink:href="#accept-video" x="192" y="96" width="96" height="96"/>
+  <use xlink:href="#decline" x="288" y="96" width="96" height="96"/>
+  <use xlink:href="#hangup" x="0" y="192" width="96" height="96"/>
+  <use xlink:href="#zoom" x="96" y="192" width="96" height="96"/>
+  <use xlink:href="#admit" x="192" y="192" width="96" height="96"/>
+  <use xlink:href="#chat" x="288" y="192" width="96" height="96"/>
+  <use xlink:href="#search" x="0" y="288" width="96" height="96"/>
+  <use xlink:href="#reaction" x="96" y="288" width="96" height="96"/>
+</svg>

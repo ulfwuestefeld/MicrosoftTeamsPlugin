@@ -26,6 +26,8 @@ The plugin project has no `PackageReference` entries. However, the SDK assembly 
 
 NuGet licenses were checked from package metadata; SkiaSharp's MIT license was checked in its [upstream 2.88.8 license](https://github.com/mono/SkiaSharp/blob/release/2.88.8/LICENSE.md). NuGet's latest-version lookup is informational: these are not project-owned package references and must not be upgraded independently of Logitech's tested Plugin API/runtime dependency set. Use an updated Logitech host/SDK first, then rebuild and re-test.
 
+The historical YamlDotNet 16.3.0 listed above is affected by [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h); versions 18.1.2 and later fix it. The current installed host version and an exploitable YAML input path have not been verified. The manual release workflow rejects a packaged YamlDotNet older than 18.1.2 or one whose version cannot be verified against the host; see the README for its limits.
+
 The `.afdesign` source icons and bundled PNG icons are retained from the repository. Their individual author/license provenance is not expressed in the package metadata, so do not infer a separate FOSS license for those assets from the project's MIT license alone.
 
 ## SBOM

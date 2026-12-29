@@ -1,7 +1,7 @@
-namespace Loupedeck.MicrosoftTeamsPlugin.Actions
+namespace Loupedeck.UlfwuestefeldTeamsPlugin.Actions
 {
     using System;
-    using Loupedeck.MicrosoftTeamsPlugin;
+    using Loupedeck.UlfwuestefeldTeamsPlugin;
 
     public class AdjustZoom : PluginDynamicAdjustment
     {
@@ -12,7 +12,7 @@ namespace Loupedeck.MicrosoftTeamsPlugin.Actions
             : base(displayName: "Shared content zoom", description: "Zoom shared content in or out; press to reset",
                 groupName: "Microsoft Teams", hasReset: true)
         {
-            this._imageResource = "AdjustZoom0.png";
+            this._imageResource = "ActionAdjustZoom.png";
         }
 
         protected override void ApplyAdjustment(String actionParameter, Int32 diff)

@@ -1,4 +1,4 @@
-namespace Loupedeck.MicrosoftTeamsPlugin
+namespace Loupedeck.UlfwuestefeldTeamsPlugin
 {
     using System;
     using System.Reflection;

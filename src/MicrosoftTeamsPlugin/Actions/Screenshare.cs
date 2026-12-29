@@ -1,10 +1,10 @@
-namespace Loupedeck.MicrosoftTeamsPlugin.Actions
+namespace Loupedeck.UlfwuestefeldTeamsPlugin.Actions
 {
     public class Screenshare : TeamsShortcutCommand
     {
         public Screenshare()
-            : base("Share screen", "Start or stop screen sharing in Teams", VirtualKeyCode.KeyE,
-                ModifierKey.Control | ModifierKey.Shift, "Screenshare0.png")
+            : base("Share screen", "Open the Teams screen sharing controls", VirtualKeyCode.KeyE,
+                ModifierKey.Control | ModifierKey.Shift, "ActionScreenshare.png")
         {
         }
     }

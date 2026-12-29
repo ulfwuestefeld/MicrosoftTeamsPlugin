@@ -11,9 +11,9 @@ $projectPath = Join-Path $repositoryRoot "src\MicrosoftTeamsPlugin\MicrosoftTeam
 $intermediatePath = Join-Path $repositoryRoot "src\obj"
 $projectAssetsPath = Join-Path $intermediatePath "project.assets.json"
 $outputPath = Join-Path $repositoryRoot "bin\$Configuration\bin"
-$projectDepsPath = Join-Path $outputPath "MSTeamsPlugin.deps.json"
+$projectDepsPath = Join-Path $outputPath "UlfwuestefeldTeamsPlugin.deps.json"
 $hostDepsPath = Join-Path $LogiPluginServiceDir "LogiPluginService.deps.json"
-$pluginAssemblyPath = Join-Path $outputPath "MSTeamsPlugin.dll"
+$pluginAssemblyPath = Join-Path $outputPath "UlfwuestefeldTeamsPlugin.dll"
 $bomPath = Join-Path $repositoryRoot "sbom.json"
 
 if (-not (Test-Path $projectDepsPath) -or -not (Test-Path $pluginAssemblyPath)) {
@@ -40,7 +40,7 @@ try {
         --output-format Json `
         --disable-package-restore `
         --base-intermediate-output-path $toolIntermediateRoot `
-        --set-name MSTeams `
+        --set-name UlfwuestefeldTeams `
         --set-version 1.0.0
     if ($LASTEXITCODE -ne 0) {
         throw "CycloneDX failed to analyze the project."

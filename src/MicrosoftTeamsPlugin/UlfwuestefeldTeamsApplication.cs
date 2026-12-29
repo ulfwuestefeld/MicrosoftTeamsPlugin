@@ -1,8 +1,8 @@
-namespace Loupedeck.MicrosoftTeamsPlugin
+namespace Loupedeck.UlfwuestefeldTeamsPlugin
 {
     using System;
 
-    public class MicrosoftTeamsApplication : ClientApplication
+    public class UlfwuestefeldTeamsApplication : ClientApplication
     {
         protected override String GetProcessName() => "ms-teams";
 
