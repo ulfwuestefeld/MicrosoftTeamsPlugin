@@ -1,10 +1,10 @@
-namespace Loupedeck.MicrosoftTeamsPlugin.Actions
+namespace Loupedeck.UlfwuestefeldTeamsPlugin.Actions
 {
     public class AdmitFromLobby : TeamsShortcutCommand
     {
         public AdmitFromLobby()
             : base("Admit from lobby", "Admit people from a Teams meeting lobby notification",
-                VirtualKeyCode.KeyY, ModifierKey.Control | ModifierKey.Shift, "AdmitFromLobby.png")
+                VirtualKeyCode.KeyY, ModifierKey.Control | ModifierKey.Shift, "ActionAdmitFromLobby.png")
         {
         }
     }

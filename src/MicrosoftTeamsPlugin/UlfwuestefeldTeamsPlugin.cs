@@ -1,14 +1,14 @@
-namespace Loupedeck.MicrosoftTeamsPlugin
+namespace Loupedeck.UlfwuestefeldTeamsPlugin
 {
     using System;
 
-    public class MSTeamsPlugin : Plugin
+    public class UlfwuestefeldTeamsPlugin : Plugin
     {
         public override Boolean UsesApplicationApiOnly => false;
 
         public override Boolean HasNoApplication => false;
 
-        public MSTeamsPlugin()
+        public UlfwuestefeldTeamsPlugin()
         {
             PluginLog.Init(this.Log);
             PluginResources.Init(this.Assembly);

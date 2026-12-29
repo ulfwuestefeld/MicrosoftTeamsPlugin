@@ -1,7 +1,7 @@
-namespace Loupedeck.MicrosoftTeamsPlugin.Actions
+namespace Loupedeck.UlfwuestefeldTeamsPlugin.Actions
 {
     using System;
-    using Loupedeck.MicrosoftTeamsPlugin;
+    using Loupedeck.UlfwuestefeldTeamsPlugin;
 
     public abstract class TeamsShortcutCommand : PluginDynamicCommand
     {

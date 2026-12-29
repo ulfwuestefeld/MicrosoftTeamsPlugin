@@ -1,8 +1,8 @@
 type: plugin4
-name: MSTeams
-displayName: Microsoft Teams (MSTeams)
+name: UlfwuestefeldTeams
+displayName: Microsoft Teams (ulfwuestefeld)
 description: Keyboard shortcut actions for the Microsoft Teams desktop client.
-pluginFileName: MSTeamsPlugin.dll
+pluginFileName: UlfwuestefeldTeamsPlugin.dll
 version: 1.0.0
 author: ulfwuestefeld
 copyright: Copyright © 2026 ulfwuestefeld. All rights reserved.
@@ -12,7 +12,7 @@ supportedDevices:
 pluginCapabilities:
   - HasApplication
   - ActivatesApplication
-minimumLoupedeckVersion: 6.0
+minimumLoupedeckVersion: 6.4.2
 license: MIT
 licenseUrl: https://opensource.org/licenses/MIT
 supportPageUrl: https://github.com/ulfwuestefeld/MicrosoftTeamsPlugin/issues

@@ -26,6 +26,8 @@ Choose the supported interface for the user's actual goal; these APIs are not in
 
 Never infer that an API exists because a similarly named Graph resource or TeamsJS method exists. Confirm the API's scope, host requirements, operation, permission model, and support status in current official documentation before selecting it.
 
+Microsoft's [third-party device documentation](https://support.microsoft.com/en-gb/teams/calls-devices/connect-to-third-party-devices-in-microsoft-teams) describes pairing for local meeting controls, including microphone, camera, hand and reactions. Its public user guide does not establish a developer protocol or SDK, and [Elgato reports discontinuation of its earlier integration](https://help.elgato.com/hc/en-us/articles/26249796361613-How-to-pair-Stream-Deck-plugin-with-Microsoft-Teams). Confirm current availability and developer access with Microsoft before selecting it; do not assume TeamsJS or Graph provides the same local control.
+
 ## Inspect before editing
 
 1. Check the working tree and preserve pre-existing changes. Identify the exact requested behavior and whether it must work in a call, meeting, chat, or outside Teams.
@@ -48,7 +50,7 @@ Never infer that an API exists because a similarly named Graph resource or Teams
 
 At skill creation, this repository has a legacy C# project under `src/MicrosoftTeamsPlugin`, targets .NET Framework 4.7.2, references `PluginApi` 2.0.0.0 from the installed Loupedeck path, and uses an old-style `.csproj` with explicit `Compile` entries and post-build scripts. It has `MicrosoftTeams.lp5` at the root and `metadata/LoupedeckPackage.yaml` in the project. Re-check these facts before every migration; they can change.
 
-The current migrated development build targets `net10.0` against Logi Plugin Service 6.4.2.3414. Its package identity is `MSTeams`; keep this distinct from Logitech's `MicrosoftTeams` ID. The validation host originally had Logitech's version 6.0.3.2983 installed alongside the separate `MicrosoftTeams.dat` settings file; never remove or repurpose that file during local testing. The current build emits `plugin4` / `.lplug4`; the root `.lp5` is a `Profile5` profile and is not consumed by this build.
+The current migrated development build targets `net10.0` against Logi Plugin Service 6.4.2.3414. Its package identity is `UlfwuestefeldTeams`; keep this distinct from Logitech's `MicrosoftTeams` ID and the earlier `MSTeams` build. The validation host originally had Logitech's version 6.0.3.2983 installed alongside the separate `MicrosoftTeams.dat` settings file; never remove or repurpose that file during local testing. The current build emits `plugin4` / `.lplug4`; the root `.lp5` is a `Profile5` profile and is not consumed by this build.
 
 Existing action classes under `src/MicrosoftTeamsPlugin/Actions` call `ClientApplication.SendKeyboardShortcut`. Their historical mappings are clues only, **not verified current Teams behavior**:
 
@@ -67,7 +69,7 @@ Existing action classes under `src/MicrosoftTeamsPlugin/Actions` call `ClientApp
 | Go to chat or channel | Ctrl+G | Opens Go to; user still selects the destination |
 | Admit from lobby | Ctrl+Shift+Y | Requires the relevant meeting lobby notification; verify exact effect in client |
 
-The old actions keep optimistic `_toggleState` fields for mute, camera, screen sharing, and hand state, and the old application class returns `"Teams"` and `Unknown` status. Verify each assumption against the installed/current client. If an SDK action change is made, also inspect the old `.csproj` explicit compile/resource entries, embedded images, `.yaml` and `.lp5` package metadata, and build scripts; a source file that is not included/packaged is not a functioning action.
+The current shortcut actions use static icons instead of optimistic state, and the application class uses `"ms-teams"` and `Unknown` status. Verify these assumptions against the installed/current client. If an SDK action change is made, also inspect the project compile/resource entries, embedded images, `.yaml` and `.lp5` package metadata, and build scripts; a source file that is not included/packaged is not a functioning action.
 
 ## Teams integration quality and security
 
