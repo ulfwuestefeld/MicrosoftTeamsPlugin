@@ -48,4 +48,5 @@ foreach ($case in @(@('different', 'must point to the selected commit'), @('unav
     }
     throw "Expected $($case[0]) to fail."
 }
+$global:LASTEXITCODE = 0
 Write-Output 'Release tag creation checks passed.'
