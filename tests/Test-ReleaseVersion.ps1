@@ -28,12 +28,18 @@ try {
     Expect-Failure '0.2-preview' 'Invalid release tag'
     Expect-Failure "0.2`n" 'Invalid release tag'
     Expect-Failure '2147483648.2' 'too large'
-    Expect-Failure '0.3' 'does not exist'
+    if ((& $script -Tag '0.3') -cne '0.3.0') { throw 'A new release tag should be accepted.' }
 
     $package = Join-Path $root 'package'
     New-Item -ItemType Directory -Path (Join-Path $package 'metadata') | Out-Null
     $files = @((Join-Path $package 'LoupedeckPackage.yaml'), (Join-Path $package 'metadata/LoupedeckPackage.yaml'))
     foreach ($file in $files) { Set-Content -LiteralPath $file -Value "name: Teams`nversion: 1.0.0`n" -NoNewline }
+    & $script -Tag '0.3' -PackageDirectory $package | Out-Null
+    foreach ($file in $files) {
+        if ((Get-Content -LiteralPath $file -Raw) -cne "name: Teams`nversion: 0.3.0`n") {
+            throw "Incorrect package version for a new tag in $file."
+        }
+    }
     & $script -Tag '0.2' -PackageDirectory $package | Out-Null
     foreach ($file in $files) {
         if ((Get-Content -LiteralPath $file -Raw) -cne "name: Teams`nversion: 0.2.0`n") {

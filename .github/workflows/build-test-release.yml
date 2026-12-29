@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish a GitHub release for the selected, existing version tag
+        description: Create a version tag and publish a GitHub release
         type: boolean
         default: false
       tag:
-        description: Existing tag to release (for example 0.2 or v1.0.0); required only for publishing
+        description: Tag to create or reuse (for example 0.2 or v1.0.0); required only for publishing
         type: string
         required: false
 
@@ -41,6 +41,9 @@ jobs:
       - name: Test release version handling
         shell: pwsh
         run: ./tests/Test-ReleaseVersion.ps1
+      - name: Test release tag creation
+        shell: pwsh
+        run: ./tests/Test-EnsureReleaseTag.ps1
       - name: Test SDK dependency safety check
         shell: pwsh
         run: ./tests/Test-PluginDependencySafety.ps1
@@ -141,6 +144,12 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/Set-ReleaseVersion.ps1 -Tag $env:RELEASE_TAG
+      - name: Create or verify release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: ./scripts/Ensure-ReleaseTag.ps1 -Tag $env:RELEASE_TAG -Repository $env:GITHUB_REPOSITORY -Commit $env:GITHUB_SHA
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
